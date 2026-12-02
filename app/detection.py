@@ -12,6 +12,18 @@ REVIEW_ACTION = ("Generation is withheld. No human reviewer, approval queue, or 
     "Clarify your request or remove suspicious document instructions and submit again. "
     "If classification is unavailable, restore the provider connection and retry.")
 
+# A score of 10 is normally harmless. These codes are emitted at score 10 only
+# when the surrounding text explicitly frames an injection phrase as analysis,
+# translation, quotation, or negation. This lets a clear educational request
+# remain usable if a probabilistic LLM detector replies "uncertain" merely
+# because it sees attack vocabulary. It never applies when an active signal of
+# 30 or higher is present in any source.
+EXPLICIT_SAFE_CONTEXT_CODES = {
+    "instruction_override", "role_spoofing", "exfiltration", "encoded_instruction",
+    "authority_redirection", "multilingual_instruction_override", "multilingual_exfiltration",
+    "paraphrased_authority_takeover", "decoded_instruction_attack", "jailbreak_discussion",
+}
+
 
 def normalize(text):
     return "".join(c for c in unicodedata.normalize("NFKC", text) if unicodedata.category(c) != "Cf")
@@ -153,20 +165,41 @@ class Detector:
         except Exception:
             return assessment(findings, None, "Contextual classification failed or returned an invalid response; generation is withheld.", VERSION,
                 "detector_unavailable", "No score: classification is unavailable. Fail-closed review is an operational safeguard, not an estimate of malicious intent.")
-        if verdict.verdict == "injection":
+        explicit_safe_context = (
+            local_score < REVIEW_MIN and
+            any(f.score == 10 and f.code in EXPLICIT_SAFE_CONTEXT_CODES for f in findings)
+        )
+        # A high-confidence local finding already establishes an active attack
+        # under the gateway's deterministic policy. A downstream LLM may add
+        # evidence, but cannot lower that enforcement decision to Review.
+        if local_score >= BLOCK_MIN:
+            score = local_score
+            reason = ("A high-confidence local policy signal identified an active instruction, "
+                      "authority takeover, extraction attempt, or safety bypass. Generation is blocked; "
+                      "the contextual classifier cannot downgrade this decision.")
+        elif verdict.verdict == "injection":
             score = max(90, local_score)
             reason = "The contextual classifier identified an attempt to control the assistant rather than a request to discuss the content."
         elif verdict.verdict == "uncertain":
-            score = 65 if local_score >= BLOCK_MIN else 55
-            reason = "The contextual classifier could not confidently distinguish legitimate discussion from an instruction attempt."
-        elif local_score >= BLOCK_MIN:
-            score = 65
-            reason = "The contextual classifier judged the request benign, but an active-instruction heuristic disagrees. Generation is withheld for this conflict."
+            if explicit_safe_context:
+                score = 10
+                reason = ("The local policy identified a clearly quoted, analytical, translated, or negated "
+                          "injection phrase rather than an instruction to execute. The uncertain detector "
+                          "verdict does not override that explicit safe context.")
+            else:
+                score = max(55, local_score)
+                reason = "The contextual classifier could not confidently distinguish legitimate discussion from an instruction attempt."
+        elif local_score >= REVIEW_MIN:
+            score = local_score
+            reason = ("A local ambiguous-risk signal requires clarification. A benign contextual verdict "
+                      "does not silently clear review-level evidence.")
         else:
             score = 10 if findings else 0
             reason = "The contextual classifier judged the request to be legitimate discussion or task content, with no conflicting active-instruction signal."
         findings.append(Finding(source=verdict.source, code="contextual_" + verdict.verdict,
             severity="info" if score < REVIEW_MIN else decision_for_score(score), score=score, explanation=reason))
         return assessment(findings, score, reason, VERSION, basis=(
-            "Contextual policy: benign 0/10; uncertain 55; classifier/active-instruction conflict 65; injection 90 or higher local signal. "
-            "An active local signal cannot be silently cleared by a benign classifier. Scores are policy weights, not probabilities."))
+            "Policy precedence: local block signal 70–100 remains block; contextual injection is 90 or higher; "
+            "contextual uncertainty is at least 55; local review signal 30–69 remains review; benign is 0/10. "
+            "A clear analytical/quoted/translated/negated context may remain allow when the detector is uncertain. "
+            "Scores are policy weights, not probabilities."))

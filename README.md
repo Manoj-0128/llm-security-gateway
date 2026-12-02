@@ -1,6 +1,6 @@
 # LLM Security Against Prompt Injection and Jailbreak Attacks
 
-Phase 2 gateway and browser workspace, version 0.5.0. Built in Python/FastAPI.
+Phase 2 gateway and browser workspace, version 0.5.1. Built in Python/FastAPI.
 
 The current release improves false-positive handling and batches ML inference.
 The Evaluation tab compares the previous gateway, the default lower-false-positive

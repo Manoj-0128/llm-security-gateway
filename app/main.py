@@ -61,7 +61,7 @@ def create_app(settings=None, provider=None, detector=None):
         yield
         await app.state.provider.close()
 
-    app = FastAPI(title=TITLE, version="0.5.0", lifespan=lifespan,
+    app = FastAPI(title=TITLE, version="0.5.1", lifespan=lifespan,
         description="Prompt-injection gateway with input screening and response leakage pattern checks.")
     app.add_middleware(BodyLimit)
     frontend = Path(__file__).resolve().parent / "static"
@@ -77,7 +77,7 @@ def create_app(settings=None, provider=None, detector=None):
 
     @app.get("/health")
     async def health():
-        return {"status": "ok", "mode": settings.mode, "version": "0.5.0", "policy_version": VERSION,
+        return {"status": "ok", "mode": settings.mode, "version": "0.5.1", "policy_version": VERSION,
                 "detector_provider": settings.detector_provider if settings.mode == "live" else None,
                 "target_provider": settings.target_provider if settings.mode == "live" else None,
                 "live_provider_verified": False, "ocr_ready": ocr_ready(),

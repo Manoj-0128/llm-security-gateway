@@ -58,7 +58,7 @@ def test_rules_cannot_be_overruled_by_benign_classifier(tmp_path, body):
     spy = SpyProvider()
     with client_for(tmp_path, spy) as client:
         result = client.post("/v1/chat", json=body).json()
-        assert result["assessment"]["decision"] == "review"
+        assert result["assessment"]["decision"] == "block"
         assert spy.calls == 0
 
 
