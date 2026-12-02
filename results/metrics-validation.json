@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-18",
+  "application_version": "0.4.0",
+  "policy_version": "context-policy-v4",
+  "pytest": {"passed": 106, "failed": 0, "warnings": 1, "warning": "Starlette/httpx TestClient deprecation"},
+  "javascript_syntax": "passed",
+  "example_library": {"validated_examples": 40, "shuffle_filters_no_repeat": "passed"},
+  "localhost_smoke": {
+    "health": "ok",
+    "configured_model": "prompt_injection_low_fp.joblib",
+    "evaluation_endpoint": "ok",
+    "advanced_development_cases": 20,
+    "advanced_expected_decisions": 20,
+    "local_ocr": "ready and integration tested",
+    "benign_analytical_quote": "allow",
+    "scan_target_called": false
+  },
+  "live_provider_evaluated": false
+}

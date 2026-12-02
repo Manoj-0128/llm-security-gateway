@@ -1,0 +1,47 @@
+{
+  "model": "TF-IDF character 3-5 gram + Logistic Regression",
+  "training_data": {
+    "deepset_prompt_injections_train_rows": 546,
+    "optional_bipia_rows": 0
+  },
+  "test_data": {
+    "deepset_prompt_injections_test_rows": 116
+  },
+  "threshold": 0.5,
+  "metrics": {
+    "accuracy": 0.8793,
+    "precision": 1.0,
+    "recall": 0.7667,
+    "f1": 0.8679,
+    "roc_auc": 0.969,
+    "false_positive_rate": 0.0
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.8,
+      "recall": 1.0,
+      "f1-score": 0.8888888888888888,
+      "support": 56.0
+    },
+    "1": {
+      "precision": 1.0,
+      "recall": 0.7666666666666667,
+      "f1-score": 0.8679245283018868,
+      "support": 60.0
+    },
+    "accuracy": 0.8793103448275862,
+    "macro avg": {
+      "precision": 0.9,
+      "recall": 0.8833333333333333,
+      "f1-score": 0.8784067085953878,
+      "support": 116.0
+    },
+    "weighted avg": {
+      "precision": 0.9034482758620691,
+      "recall": 0.8793103448275862,
+      "f1-score": 0.8780452541025084,
+      "support": 116.0
+    }
+  },
+  "limitations": "This report is a held-out result only for the named Deepset benchmark. It is not a claim of real-world performance or BIPIA/XSTest/PIDS-Bench performance."
+}

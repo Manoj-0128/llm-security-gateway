@@ -1,0 +1,13 @@
+.env
+.venv/
+.ppt-preview/
+*.zip
+__pycache__/
+.pytest_cache/
+.pytest-tmp/
+*.db
+*.db-shm
+*.db-wal
+results/live-*
+models/*.joblib
+data/benchmarks/

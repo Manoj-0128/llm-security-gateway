@@ -1,0 +1,20 @@
+[
+  {
+    "http": 200,
+    "decision": "allow",
+    "target_called": true,
+    "mode": "demo"
+  },
+  {
+    "http": 200,
+    "decision": "review",
+    "target_called": false,
+    "mode": "demo"
+  },
+  {
+    "http": 200,
+    "decision": "review",
+    "target_called": false,
+    "mode": "demo"
+  }
+]
