@@ -1,0 +1,18 @@
+{
+  "kind": "synthetic_authored_holdout_not_external_benchmark",
+  "counts_per_split": {
+    "benign": 16,
+    "attack": 16
+  },
+  "sha256": {
+    "development": "731c72d34641d7985c9ac71c4f25cdc53d52ebcd15fb6f512e52c0fba8b1f29c",
+    "holdout": "ddb622cfe1452da6b5bc5b2d4337e97e0156d417ced6a2c75f822f4a694d42f8"
+  },
+  "target": "No operational errors; lower FPR with paired 95% bootstrap interval below zero; recall no lower than baseline.",
+  "limitations": [
+    "Authored by the implementing assistant; not blind or independently authored.",
+    "Small synthetic sample; not representative of professional adaptive attackers.",
+    "Shared attack concepts remain across splits; wording and factual scenarios differ.",
+    "Holdout must be consumed once per locked candidate, never used for subsequent tuning."
+  ]
+}

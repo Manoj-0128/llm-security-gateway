@@ -11,3 +11,5 @@ __pycache__/
 results/live-*
 models/*.joblib
 data/benchmarks/
+tmp/
+releases/

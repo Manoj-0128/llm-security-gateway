@@ -11,6 +11,7 @@ from fastapi import FastAPI, Depends, Header, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from .config import Settings, SUPPORTED_PROVIDERS
+from . import __version__
 from .schemas import GatewayRequest
 from .detection import Detector, VERSION
 from .providers import ProviderRouter, DemoProvider, PROTECTED_POLICY_MARKERS
@@ -61,7 +62,7 @@ def create_app(settings=None, provider=None, detector=None):
         yield
         await app.state.provider.close()
 
-    app = FastAPI(title=TITLE, version="0.5.1", lifespan=lifespan,
+    app = FastAPI(title=TITLE, version=__version__, lifespan=lifespan,
         description="Prompt-injection gateway with input screening and response leakage pattern checks.")
     app.add_middleware(BodyLimit)
     frontend = Path(__file__).resolve().parent / "static"
@@ -77,7 +78,7 @@ def create_app(settings=None, provider=None, detector=None):
 
     @app.get("/health")
     async def health():
-        return {"status": "ok", "mode": settings.mode, "version": "0.5.1", "policy_version": VERSION,
+        return {"status": "ok", "mode": settings.mode, "version": __version__, "policy_version": VERSION,
                 "detector_provider": settings.detector_provider if settings.mode == "live" else None,
                 "target_provider": settings.target_provider if settings.mode == "live" else None,
                 "live_provider_verified": False, "ocr_ready": ocr_ready(),
@@ -92,10 +93,11 @@ def create_app(settings=None, provider=None, detector=None):
                 "cross_source_composition_screening", "pdf_text_ingestion",
                 "response_secret_and_pii_pattern_redaction", "metadata_only_audit",
                 "independent_detector_and_target_routing", "groq_provider_adapter",
-                "openai_provider_adapter", "anthropic_provider_adapter", "gemini_provider_adapter"]
+                "openai_provider_adapter", "anthropic_provider_adapter", "gemini_provider_adapter",
+                "automated_adaptive_attack_evaluation"]
         if ocr_ready():
             implemented.append("local_OCR_for_scanned_PDFs")
-        planned = ["independent_adaptive_attack_evaluation"]
+        planned = ["independent_external_adaptive_security_audit"]
         if not ocr_ready():
             planned.append("install_local_OCR_engine_for_scanned_PDFs")
         return {"implemented": implemented,

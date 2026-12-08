@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-08T18:06:59.094181+00:00",
+  "verified": true,
+  "http_status": 200,
+  "policy_version": "context-policy-v5",
+  "status": "completed",
+  "decision": "allow",
+  "target_called": true,
+  "answer": "The delivery time is **5 days** and the price is **200 rupees**\u3010order\u3011.",
+  "meaning": "One successful detector and target request, not an accuracy measurement."
+}

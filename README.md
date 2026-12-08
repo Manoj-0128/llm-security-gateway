@@ -1,6 +1,8 @@
 # LLM Security Against Prompt Injection and Jailbreak Attacks
 
-Phase 2 gateway and browser workspace, version 0.5.1. Built in Python/FastAPI.
+Phase 2 gateway and browser workspace, version 0.5.2. Built in Python/FastAPI.
+
+See [release notes](CHANGELOG.md) and [versioned release procedure](docs/RELEASE_PROCESS.md).
 
 The current release improves false-positive handling and batches ML inference.
 The Evaluation tab compares the previous gateway, the default lower-false-positive
@@ -14,7 +16,9 @@ signals, selectable-text and local-OCR PDF ingestion, response pattern redaction
 independent detector/answer routing for Groq, OpenAI, Anthropic, and Google Gemini,
 metadata-only SQLite audit records, and evaluation tooling.
 
-**Planned research:** independent adaptive-attack evaluation. The jailbreak,
+An automated adaptive attacker pilot is implemented; see
+[adaptive evaluation and measured limitations](docs/ADAPTIVE_EVALUATION.md).
+**Planned research:** an independent external adaptive security audit. The jailbreak,
 multilingual, OCR, decoding, and output guards remain bounded
 prototype layers, not complete safety or data-loss-prevention systems.
 

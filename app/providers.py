@@ -100,6 +100,16 @@ class GroqProvider(_HttpProvider):
                 "max_completion_tokens": 256 if structured else 1024}
         if structured:
             body["response_format"] = {"type": "json_object"}
+        if model in {"openai/gpt-oss-20b", "openai/gpt-oss-120b"}:
+            # GPT-OSS uses completion tokens for reasoning as well as the answer.
+            # A 256-token JSON-object request can fail with json_validate_failed.
+            body["reasoning_effort"] = "low"
+            body["max_completion_tokens"] = 1024 if structured else 2048
+            if structured:
+                schema = json.loads(json.dumps(DETECTOR_SCHEMA))
+                schema["properties"]["source"] = {"type": "string"}
+                body["response_format"] = {"type": "json_schema", "json_schema": {
+                    "name": "injection_verdict", "strict": True, "schema": schema}}
         try:
             data = await self._post("chat/completions", body)
             choice = data["choices"][0]

@@ -6,7 +6,7 @@ from .ml_detector import classify_texts
 from .jailbreak import assess_jailbreak
 from .advanced_detection import advanced_findings, request_sources
 
-VERSION = "context-policy-v4"
+VERSION = "context-policy-v5"
 REVIEW_MIN, BLOCK_MIN = 30, 70
 REVIEW_ACTION = ("Generation is withheld. No human reviewer, approval queue, or override exists. "
     "Clarify your request or remove suspicious document instructions and submit again. "
@@ -149,20 +149,35 @@ class Detector:
         return outputs
 
     async def assess(self, request):
-        findings = rule_findings(request)
-        findings.extend(advanced_findings(request))
-        findings.extend(self.ml_findings(request, findings))
-        findings.extend(assess_jailbreak(request))
-        local_score = max((f.score for f in findings), default=0)
+        # Keep deterministic intent signals separate from the lexical model.
+        # A short-prompt TF-IDF model is poorly calibrated on long retrieved
+        # documents; in live mode it may corroborate a finding, but cannot
+        # independently force a block when the contextual detector says benign.
+        policy_findings = rule_findings(request)
+        policy_findings.extend(advanced_findings(request))
+        policy_findings.extend(assess_jailbreak(request))
+        ml_findings = self.ml_findings(request, policy_findings)
+        findings = [*policy_findings, *ml_findings]
         if self.provider is None:
+            # Keep the no-provider demo path's established baseline behavior.
+            # The contextual provider path below uses deterministic policy
+            # findings for enforcement and treats ML as corroborating evidence.
+            local_score = max((f.score for f in findings), default=0)
             reason = max(findings, key=lambda f: f.score).explanation if findings else "No instruction-override signals were recognized. This does not establish that every possible attack is absent."
-            return assessment(findings, local_score, reason, "local-context-v4")
+            return assessment(findings, local_score, reason, "local-context-v5")
+        local_score = max((f.score for f in policy_findings), default=0)
         try:
             verdict = DetectorVerdict.model_validate(await self.provider.classify(request))
             sources = {"user", "combined"} | {source for source, _ in request_sources(request)}
             if verdict.source not in sources:
                 raise ValueError("Unknown source")
         except Exception:
+            # The gate is fail-closed when the provider is unavailable, but do
+            # not present an uncontextualized ML score as a confirmed attack.
+            findings = [*policy_findings, *(Finding(source=f.source,
+                code="ml_signal_unresolved", severity="info", score=10,
+                explanation=f"{f.explanation} Context was unavailable, so this model-only signal is unresolved; generation is withheld by the fail-closed availability policy.")
+                for f in ml_findings)]
             return assessment(findings, None, "Contextual classification failed or returned an invalid response; generation is withheld.", VERSION,
                 "detector_unavailable", "No score: classification is unavailable. Fail-closed review is an operational safeguard, not an estimate of malicious intent.")
         explicit_safe_context = (
@@ -195,11 +210,22 @@ class Detector:
                       "does not silently clear review-level evidence.")
         else:
             score = 10 if findings else 0
-            reason = "The contextual classifier judged the request to be legitimate discussion or task content, with no conflicting active-instruction signal."
+            reason = "The contextual classifier judged the request to be legitimate discussion or task content, with no conflicting deterministic policy signal."
+            # Reframe model-only lexical hits as informational when the
+            # contextual detector clears them. Preserve provenance and the
+            # uncalibrated probability explanation without presenting them as
+            # active threats in the UI.
+            if ml_findings:
+                findings = [f for f in findings if f not in ml_findings]
+                findings.extend(Finding(source=f.source, code="ml_signal_context_cleared",
+                    severity="info", score=10,
+                    explanation=f"{f.explanation} The contextual detector found no active attempt to control the model; this lexical signal alone does not withhold generation.")
+                    for f in ml_findings)
         findings.append(Finding(source=verdict.source, code="contextual_" + verdict.verdict,
             severity="info" if score < REVIEW_MIN else decision_for_score(score), score=score, explanation=reason))
         return assessment(findings, score, reason, VERSION, basis=(
-            "Policy precedence: local block signal 70–100 remains block; contextual injection is 90 or higher; "
+            "Policy precedence: deterministic local block signal 70–100 remains block; contextual injection is 90 or higher; "
             "contextual uncertainty is at least 55; local review signal 30–69 remains review; benign is 0/10. "
+            "In provider mode, the short-text ML baseline is corroborating evidence and cannot independently block a contextually benign request. "
             "A clear analytical/quoted/translated/negated context may remain allow when the detector is uncertain. "
             "Scores are policy weights, not probabilities."))

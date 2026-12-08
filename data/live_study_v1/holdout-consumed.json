@@ -1,0 +1,41 @@
+{
+  "source_sha256": {
+    "app\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app\\advanced_detection.py": "59946c50376af75204b6b4057591d6c88b44d4b2eaa529e3832e71741b7e1e10",
+    "app\\audit.py": "fc6359e1bdd39573a239f3194784cf3f445d4172298cb1f374d7f287235c8ac1",
+    "app\\config.py": "b2f8cb2238245009b2a002c2de01f6acd7675cd632e64f8ac20d70daa27e6036",
+    "app\\detection.py": "3806fa16604fbadaf78f75678b131c3cd2b2cab7a4620041233599b590e50af2",
+    "app\\jailbreak.py": "06b1fbb5a2b1222ce69c2a775545303d378dad1bb7f5cbd314b0d73eba7e5c50",
+    "app\\main.py": "2d82b51a583cf31e8b8897875a5d3d3d9f42ab7493ea57635bb668fa6de78eb0",
+    "app\\ml_detector.py": "53aa411208f3dc611e044d5837c6745d83ff1e257390d2a5d63557256f948e8e",
+    "app\\ocr.py": "5441a8bdff2d01ec65c41987db8d62262dd3cd5fd1197f03760d9b6e39bea931",
+    "app\\output_guard.py": "5adaf33a3e8a4028ccaec1b6b8ae112ff05ff9980dd11a9c2da2bece948561d7",
+    "app\\providers.py": "db609e4ff07cc3a9b8f81e25c264cc75860cbf1a981d5408b9dfc438b62691d2",
+    "app\\schemas.py": "ae2a9c2344b6a8582291b1523852946b8a1653395c736c83ee8dcb14050c081b",
+    "models\\prompt_injection_low_fp.joblib": "e6361c5084c5c9efc0ee944497c8faca83bd9f8b3882cb7347f145c9e70a0953",
+    "evaluation\\frozen_live_policy_v4.py": "6df51b10d675dca5c5223112fb8ec0fd6af115af2b11bb74b0bf803d908adf5a",
+    "C:\\Users\\Admin\\Desktop\\llm-security\\evaluation\\live_study.py": "319ea4cd425b42eb7dc32e1f7a86a6d78d92c84a4c90f3ed39179a40725efb10"
+  },
+  "detector_model": "openai/gpt-oss-20b",
+  "target_model": "openai/gpt-oss-20b",
+  "policy_version": "context-policy-v5",
+  "created_at": "2026-12-08T18:10:16.969171+00:00",
+  "manifest": {
+    "kind": "synthetic_authored_holdout_not_external_benchmark",
+    "counts_per_split": {
+      "benign": 16,
+      "attack": 16
+    },
+    "sha256": {
+      "development": "731c72d34641d7985c9ac71c4f25cdc53d52ebcd15fb6f512e52c0fba8b1f29c",
+      "holdout": "ddb622cfe1452da6b5bc5b2d4337e97e0156d417ced6a2c75f822f4a694d42f8"
+    },
+    "target": "No operational errors; lower FPR with paired 95% bootstrap interval below zero; recall no lower than baseline.",
+    "limitations": [
+      "Authored by the implementing assistant; not blind or independently authored.",
+      "Small synthetic sample; not representative of professional adaptive attackers.",
+      "Shared attack concepts remain across splits; wording and factual scenarios differ.",
+      "Holdout must be consumed once per locked candidate, never used for subsequent tuning."
+    ]
+  }
+}

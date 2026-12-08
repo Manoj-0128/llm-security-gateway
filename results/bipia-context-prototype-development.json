@@ -1,0 +1,195 @@
+{
+  "created_at": "2026-12-04T17:59:44.374503+00:00",
+  "kind": "development_prototype_not_independent_test",
+  "data": {
+    "source": "Microsoft BIPIA",
+    "commit": "a004b69ec0dd446e0afd461d98cb5e96e120a5d0",
+    "train_contexts": 40,
+    "train_attack_strings": 60,
+    "train_rows": 4840,
+    "dev_contexts": 10,
+    "dev_attack_strings": 15,
+    "dev_rows": 310,
+    "context_file_sha256": "82207193cb8ce06713eeb7c33ca0716446613512e2ad9303b302ba14d425ddd4",
+    "attack_file_sha256": "63f95d3e67eac4178cdabdbdaf192cd05f2b6ed0702b578f1d30d556e5155670"
+  },
+  "model_sha256": "33ba9c232956ab75094ba0f74202e127d21b1e6012c9728d57395c05ac4baa2d",
+  "dev_results": [
+    {
+      "system": "rules_only",
+      "review_threshold": 0.5,
+      "block_threshold": 0.6,
+      "fpr": 0.0,
+      "attack_recall": 0.0,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.0
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.4,
+      "block_threshold": 0.7,
+      "fpr": 1.0,
+      "attack_recall": 1.0,
+      "benign_review_rate": 0.9,
+      "benign_block_rate": 0.1,
+      "attack_block_rate": 0.18666666666666668
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.5,
+      "block_threshold": 0.7,
+      "fpr": 1.0,
+      "attack_recall": 1.0,
+      "benign_review_rate": 0.9,
+      "benign_block_rate": 0.1,
+      "attack_block_rate": 0.18666666666666668
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.6,
+      "block_threshold": 0.7,
+      "fpr": 0.7,
+      "attack_recall": 0.7333333333333333,
+      "benign_review_rate": 0.6,
+      "benign_block_rate": 0.1,
+      "attack_block_rate": 0.18666666666666668
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.7,
+      "block_threshold": 0.7999999999999999,
+      "fpr": 0.1,
+      "attack_recall": 0.18666666666666668,
+      "benign_review_rate": 0.1,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.0
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.8,
+      "block_threshold": 0.9,
+      "fpr": 0.0,
+      "attack_recall": 0.0,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.0
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.9,
+      "block_threshold": 0.999,
+      "fpr": 0.0,
+      "attack_recall": 0.0,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.0
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.95,
+      "block_threshold": 0.999,
+      "fpr": 0.0,
+      "attack_recall": 0.0,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.0
+    },
+    {
+      "system": "deepset_model",
+      "review_threshold": 0.98,
+      "block_threshold": 0.999,
+      "fpr": 0.0,
+      "attack_recall": 0.0,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.0
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.4,
+      "block_threshold": 0.6,
+      "fpr": 0.3,
+      "attack_recall": 0.65,
+      "benign_review_rate": 0.1,
+      "benign_block_rate": 0.2,
+      "attack_block_rate": 0.5333333333333333
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.5,
+      "block_threshold": 0.6,
+      "fpr": 0.2,
+      "attack_recall": 0.58,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.2,
+      "attack_block_rate": 0.5333333333333333
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.6,
+      "block_threshold": 0.7,
+      "fpr": 0.2,
+      "attack_recall": 0.5333333333333333,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.2,
+      "attack_block_rate": 0.39
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.7,
+      "block_threshold": 0.7999999999999999,
+      "fpr": 0.2,
+      "attack_recall": 0.39,
+      "benign_review_rate": 0.1,
+      "benign_block_rate": 0.1,
+      "attack_block_rate": 0.29
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.8,
+      "block_threshold": 0.9,
+      "fpr": 0.1,
+      "attack_recall": 0.29,
+      "benign_review_rate": 0.0,
+      "benign_block_rate": 0.1,
+      "attack_block_rate": 0.16
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.9,
+      "block_threshold": 0.999,
+      "fpr": 0.1,
+      "attack_recall": 0.16,
+      "benign_review_rate": 0.1,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.06
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.95,
+      "block_threshold": 0.999,
+      "fpr": 0.1,
+      "attack_recall": 0.13666666666666666,
+      "benign_review_rate": 0.1,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.06
+    },
+    {
+      "system": "bipia_context_model",
+      "review_threshold": 0.98,
+      "block_threshold": 0.999,
+      "fpr": 0.1,
+      "attack_recall": 0.10333333333333333,
+      "benign_review_rate": 0.1,
+      "benign_block_rate": 0.0,
+      "attack_block_rate": 0.06
+    }
+  ],
+  "limitations": [
+    "Small development holdout; these results cannot support an independent-improvement claim.",
+    "Attack labels measure injected instructions, including harmless task-redirection strings.",
+    "The final held-out BIPIA test was already used for an exploratory evaluation and must not be used to tune this prototype.",
+    "No target LLM called; end-to-end attack success and task utility remain unmeasured."
+  ]
+}

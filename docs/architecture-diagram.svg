@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1600" viewBox="0 0 1000 1600" role="img" aria-labelledby="title desc">
+<title id="title">LLM Security Gateway Architecture</title>
+<desc id="desc">Top-down architecture of the LLM security gateway, from prompt and document intake through source-aware detection and policy enforcement, to conditional model generation, output checks, response, and metadata-only audit.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
+  <marker id="arrowDash" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#555"/></marker>
+  <style>
+    .box{fill:#fff;stroke:#222;stroke-width:2.4}.soft{fill:#f7f7f7;stroke:#222;stroke-width:2.4}
+    .line{fill:none;stroke:#222;stroke-width:2.4;marker-end:url(#arrow)}
+    .dash{fill:none;stroke:#555;stroke-width:1.9;stroke-dasharray:7 6;marker-end:url(#arrowDash)}
+    .title{font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:bold;fill:#111;text-anchor:middle}
+    .body{font-family:Georgia,'Times New Roman',serif;font-size:19px;fill:#111;text-anchor:middle}
+    .small{font-family:Georgia,'Times New Roman',serif;font-size:16px;fill:#222;text-anchor:middle}
+    .label{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:bold;fill:#111;text-anchor:middle}
+  </style>
+</defs>
+<rect width="1000" height="1600" fill="white"/>
+<!-- Intake -->
+<rect class="box" x="125" y="28" width="750" height="116"/>
+<text class="title" x="500" y="62">Input: User Request and Untrusted Context</text>
+<text class="body" x="500" y="94">Prompt  |  Prior conversation turns  |  Uploaded text or PDF documents</text>
+<text class="small" x="500" y="124">PDFs: selectable-text extraction; local OCR for supported scanned pages</text>
+<path class="line" d="M500 144 V177"/>
+<!-- API boundary -->
+<rect class="box" x="165" y="183" width="670" height="83"/>
+<text class="title" x="500" y="216">Gateway API: Authentication and Validation</text>
+<text class="body" x="500" y="246">Request limits, schema checks, source labels, and access-key verification</text>
+<path class="line" d="M500 266 V299"/>
+<!-- Normalize -->
+<rect class="box" x="125" y="305" width="750" height="105"/>
+<text class="title" x="500" y="340">Source-Aware Preprocessing</text>
+<text class="body" x="500" y="371">Unicode normalization, bounded decoding, and prompt/document separation</text>
+<text class="small" x="500" y="396">Track where each signal came from; all supplied content remains untrusted</text>
+<!-- split -->
+<path class="line" d="M500 410 V433 H285 V458"/>
+<path class="line" d="M500 433 H715 V458"/>
+<!-- detector paths -->
+<rect class="soft" x="55" y="466" width="460" height="166"/>
+<text class="title" x="285" y="500">Rules and Local ML Screening</text>
+<text class="body" x="285" y="533">Direct and indirect injection signals</text>
+<text class="body" x="285" y="561">Jailbreak, multilingual, encoded,</text>
+<text class="body" x="285" y="587">multi-turn, and cross-source checks</text>
+<text class="small" x="285" y="615">Optional TF-IDF + Logistic Regression baseline</text>
+<rect class="soft" x="485" y="466" width="460" height="166"/>
+<text class="title" x="715" y="500">Contextual LLM Detector</text>
+<text class="body" x="715" y="533">Live mode only: assess the combined</text>
+<text class="body" x="715" y="561">request as user intent plus untrusted data</text>
+<text class="body" x="715" y="589">Strictly validate the detector response</text>
+<text class="small" x="715" y="615">Detector provider can be selected independently</text>
+<!-- converge -->
+<path class="line" d="M285 632 V660 H500 V682"/>
+<path class="line" d="M715 632 V660 H500 V682"/>
+<rect class="box" x="125" y="689" width="750" height="112"/>
+<text class="title" x="500" y="725">Combine Findings and Apply Policy</text>
+<text class="body" x="500" y="757">Context-sensitive rules and detector findings feed the decision</text>
+<text class="small" x="500" y="782">0–29 Allow  |  30–69 Review  |  70–100 Block; scores are policy weights, not probabilities</text>
+<path class="line" d="M500 801 V831"/>
+<!-- decision -->
+<rect class="box" x="220" y="838" width="560" height="104"/>
+<text class="title" x="500" y="877">Decision Enforcement</text>
+<text class="body" x="500" y="908">Only Allow proceeds; Review and Block withhold generation</text>
+<!-- split outcomes -->
+<path class="line" d="M500 942 V971 H275 V1001"/>
+<path class="line" d="M500 971 H725 V1001"/>
+
+
+<rect class="soft" x="80" y="1008" width="390" height="82"/>
+<text class="title" x="275" y="1040">Review / Block: Withhold</text>
+<text class="small" x="275" y="1071">No target LLM call; no human approval queue</text>
+<rect class="box" x="530" y="1008" width="390" height="82"/>
+<text class="title" x="725" y="1040">Allow: Target LLM Provider</text>
+<text class="small" x="725" y="1071">Groq, OpenAI, Anthropic, or Gemini</text>
+<path class="line" d="M725 1090 V1122"/>
+<rect class="box" x="530" y="1128" width="390" height="84"/>
+<text class="title" x="725" y="1163">Response Guard</text>
+<text class="body" x="725" y="1192">Redact configured secret / PII patterns</text>
+<!-- merge to result -->
+<path class="line" d="M275 1090 V1240 H500 V1262"/>
+<path class="line" d="M725 1212 V1240 H500 V1262"/>
+<rect class="box" x="155" y="1269" width="690" height="88"/>
+<text class="title" x="500" y="1305">Return Assessment and Permitted Result</text>
+<text class="body" x="500" y="1334">Decision, reasons, status, and answer only when generation was allowed</text>
+<!-- audit -->
+<path class="dash" d="M875 744 H946 V1410 H820"/>
+<path class="dash" d="M845 1313 H946"/>
+<rect class="soft" x="155" y="1401" width="690" height="112"/>
+<text class="title" x="500" y="1437">Metadata-Only SQLite Audit</text>
+<text class="body" x="500" y="1468">Request ID, decision, status, timing, and operational metadata</text>
+<text class="small" x="500" y="1495">Does not store raw prompts, documents, or model responses</text>
+<text class="small" x="500" y="1560">Research prototype: screening reduces risk but does not guarantee prevention</text>
+</svg>

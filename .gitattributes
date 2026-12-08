@@ -1,0 +1,2 @@
+# Preserve evaluation source snapshots byte-for-byte for recorded SHA-256 hashes.
+results/adaptive/**/source/** -text
